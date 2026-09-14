@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>AltGen</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      width: 260px;
+      margin: 0;
+      padding: 16px;
+      color: #1a1a1a;
+    }
+
+    h1 {
+      font-size: 15px;
+      margin: 0 0 4px;
+    }
+
+    p.status {
+      font-size: 12px;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    p.status::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    p.status.checking {
+      color: #888;
+    }
+
+    p.status.checking::before {
+      background: #888;
+    }
+
+    p.status.online {
+      color: #4a9d5f;
+    }
+
+    p.status.online::before {
+      background: #4a9d5f;
+    }
+
+    p.status.offline {
+      color: #d9534f;
+    }
+
+    p.status.offline::before {
+      background: #d9534f;
+    }
+
+    button {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      border: 1px solid #d0d0d0;
+      border-radius: 6px;
+      background: #f7f7f7;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    button:hover {
+      background: #efefef;
+    }
+
+    #result {
+      font-size: 12px;
+      color: #555;
+      margin-top: 8px;
+      min-height: 16px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .header img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+    }
+
+    .header h1 {
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <img src="icons/icon-48.png" alt="" />
+    <h1>AltGen</h1>
+  </div>
+  <p class="status checking" id="backend-status">Checking backend status...</p>
+  <button id="scan-log-btn">Scan page (log only)</button>
+  <button id="scan-fill-btn">Scan &amp; fill alt-text</button>
+  <div id="result"></div>
+  <script src="popup.js"></script>
+</body>
+
+</html>
